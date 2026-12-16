@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2b5797">
+<title>MSN love</title>
+<style>
+:root{--blue:#2b5797;--blue2:#5b9bd5;--line:#9dbad5;--ink:#17365d;--bg:#eaf2f8}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#dceaf6,#f8fbff);font:15px Tahoma,Arial,sans-serif;color:var(--ink);min-height:100vh}
+.wrap{max-width:920px;margin:24px auto;padding:12px}
+.window{border:1px solid #6e9bc2;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 12px 36px #17365d30}
+.top{background:linear-gradient(#6da9d8,#2b5797);color:white;padding:15px 18px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:24px;font-weight:bold;letter-spacing:.2px}.brand span{color:#d9f1ff}.subtitle{font-size:12px;opacity:.9;margin-top:3px}
+.actions{display:flex;gap:7px}.winbtn{border:1px solid #d9e9f8;background:#ffffff25;color:white;border-radius:5px;padding:5px 10px}
+main{padding:18px;background:linear-gradient(#fafdff,#eaf2f8)}
+.panel{background:white;border:1px solid #b8cee1;border-radius:9px;padding:16px;box-shadow:0 2px 5px #17365d10}
+h2{font-size:19px;margin:0 0 12px;color:#1d4776}
+input,button{font:inherit}input{width:100%;padding:12px;border:1px solid #9bb6ce;border-radius:6px;margin:6px 0 12px;background:#fff;color:#17365d}
+button{cursor:pointer;border:1px solid #24558b;border-radius:6px;background:linear-gradient(#77b5e5,#347db7);color:white;padding:10px 14px;font-weight:bold}
+button.secondary{background:linear-gradient(#fff,#e8f1f8);color:#214e7b;border-color:#9bb6ce}
+button:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
+.hidden{display:none!important}.muted{color:#627f9a;font-size:13px}.notice{padding:10px;border-radius:6px;background:#fff6d8;border:1px solid #e6ce82;color:#755b13;margin:10px 0;font-size:13px}
+.error{background:#fff0f0;border-color:#e5a3a3;color:#8b2222}.success{background:#e9f7ed;border-color:#a5d3ae;color:#205c2e}
+.appgrid{display:grid;grid-template-columns:260px 1fr;gap:14px}
+.userhead{display:flex;gap:12px;align-items:center;padding:12px;background:#edf5fc;border:1px solid #c5d9e9;border-radius:8px;margin-bottom:12px}
+.avatar{width:46px;height:46px;border-radius:50%;background:linear-gradient(#9bd3f5,#397eb7);display:grid;place-items:center;color:white;font-size:23px;border:2px solid white}
+.status{font-size:12px;color:#238044}.friend{padding:12px;border:1px solid #d3e1ec;border-radius:7px;display:flex;gap:10px;align-items:center;background:#fbfdff}
+.dot{width:10px;height:10px;border-radius:50%;background:#28a745;display:inline-block}
+.chatbox{height:330px;overflow:auto;border:1px solid #c4d7e7;background:#fff;padding:12px;border-radius:7px;margin-bottom:10px}
+.msg{margin:8px 0;max-width:85%;padding:9px 11px;border-radius:9px;background:#e8f2fb;border:1px solid #c5dced;overflow-wrap:anywhere}
+.msg.mine{margin-left:auto;background:#e9f5e8;border-color:#c5dfc1}.meta{font-size:11px;color:#66809a;margin-bottom:4px}
+.composer{display:flex;gap:8px}.composer input{margin:0;flex:1;min-width:0}
+.footer{padding:10px 16px;background:#e6f0f8;border-top:1px solid #c0d4e5;font-size:11px;color:#607d98;display:flex;justify-content:space-between}
+@media(max-width:650px){.wrap{margin:0;padding:8px}.appgrid{grid-template-columns:1fr}.chatbox{height:42vh}.top{padding:12px}.brand{font-size:21px}}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="window">
+<header class="top"><div><div class="brand">✉ MSN <span>love</span></div><div class="subtitle">Arkadaşlarınla bağlantıda kal</div></div><div class="actions"><button class="winbtn" title="Küçült">—</button><button class="winbtn" title="Kapat">×</button></div></header>
+<main>
+<section id="authPanel" class="panel">
+<h2>MSN love'a giriş</h2>
+<p class="muted">Hesabınla giriş yap veya ilk kez geliyorsan hesap oluştur.</p>
+<label>Kullanıcı adı</label><input id="username" autocomplete="username" placeholder="Örn. Ozan">
+<label>E-posta adresi</label><input id="email" type="email" autocomplete="email" placeholder="Hesap kurtarma ve giriş için">
+<label>Şifre</label><input id="password" type="password" autocomplete="current-password" placeholder="En az 6 karakter">
+<div class="row"><button id="loginBtn">Giriş yap</button><button id="registerBtn" class="secondary">Hesap oluştur</button></div>
+<div id="authMessage" class="notice hidden"></div>
+<p class="muted">E-posta adresin arkadaş listende gösterilmez. Şifreni kimseyle paylaşma.</p>
+</section>
+<section id="chatPanel" class="hidden">
+<div class="appgrid">
+<aside class="panel">
+<div class="userhead"><div class="avatar" id="myAvatar">☺</div><div><strong id="myName">Kullanıcı</strong><div class="status">● Çevrimiçi</div></div></div>
+<h2>Arkadaşlar</h2>
+<div class="friend"><div class="avatar">S</div><div><strong id="friendName">Sude</strong><div class="status"><span class="dot"></span> Durum bağlantı kurulunca görünür</div></div></div>
+<div style="margin-top:14px"><button id="buzzBtn" class="secondary" style="width:100%">🔔 Buzz gönder</button></div>
+<div style="margin-top:10px"><button id="logoutBtn" class="secondary" style="width:100%">Oturumu kapat</button></div>
+<p class="muted">MSN love • Klasik görünüm</p>
+</aside>
+<section class="panel">
+<h2 id="chatTitle">Sude ile sohbet</h2>
+<div id="chatMessages" class="chatbox" aria-live="polite"></div>
+<div class="composer"><input id="messageInput" placeholder="Bir ileti yaz..." maxlength="1000"><button id="sendBtn">Gönder</button></div>
+<div id="chatMessage" class="notice hidden"></div>
+</section>
+</div>
+</section>
+</main>
+<footer class="footer"><span>MSN love • Klasik Messenger esintisi</span><span id="connectionState">Bağlantı bekleniyor</span></footer>
+</div></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyBOVAt9p8etX4Wh2kk6getapaRQpBDqzsU",
+  authDomain: "msn-love-35567.firebaseapp.com",
+  databaseURL: "https://msn-love-35567-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "msn-love-35567",
+  storageBucket: "msn-love-35567.firebasestorage.app",
+  messagingSenderId: "1076674176505",
+  appId: "1:1076674176505:web:37db71384cb38c8e80c928"
+};
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth(), db=firebase.database();
+const $=id=>document.getElementById(id);
+const show=(id,on)=>$(id).classList.toggle('hidden',!on);
+function note(id,msg,type='notice'){const el=$(id);el.textContent=msg;el.className='notice '+(type==='error'?'error':type==='success'?'success':'');}
+function cleanName(s){return (s||'').trim().replace(/[.#$[\]/]/g,'').slice(0,20)}
+$('registerBtn').onclick=async()=>{
+ const name=cleanName($('username').value), email=$('email').value.trim(), pass=$('password').value;
+ if(!name||!email||pass.length<6){note('authMessage','Kullanıcı adı, geçerli e-posta ve en az 6 karakterli şifre gir.','error');return}
+ try{
+  const cred=await auth.createUserWithEmailAndPassword(email,pass);
+  await cred.user.updateProfile({displayName:name});
+  await db.ref('profiles/'+cred.user.uid).set({username:name,createdAt:firebase.database.ServerValue.TIMESTAMP});
+  note('authMessage','Hesap oluşturuldu.','success');
+ }catch(e){note('authMessage',friendly(e),'error')}
+};
+$('loginBtn').onclick=async()=>{
+ const email=$('email').value.trim(),pass=$('password').value;
+ if(!email||!pass){note('authMessage','E-posta ve şifreni gir.','error');return}
+ try{await auth.signInWithEmailAndPassword(email,pass)}catch(e){note('authMessage',friendly(e),'error')}
+};
+function friendly(e){const map={'auth/email-already-in-use':'Bu e-posta zaten kayıtlı.','auth/invalid-email':'E-posta adresini kontrol et.','auth/weak-password':'Şifre en az 6 karakter olmalı.','auth/user-not-found':'Bu hesap bulunamadı.','auth/wrong-password':'Şifre hatalı.','auth/invalid-credential':'E-posta veya şifre hatalı.','PERMISSION_DENIED':'Veritabanı kuralları henüz ayarlanmadı.'};return map[e.code]||e.message||'Bir hata oluştu.'}
+let msgRef=null,profileRef=null,statusRef=null;
+auth.onAuthStateChanged(async user=>{
+ if(!user){show('authPanel',true);show('chatPanel',false);$('connectionState').textContent='Oturum kapalı';return}
+ show('authPanel',false);show('chatPanel',true);$('myName').textContent=user.displayName||'MSN kullanıcısı';$('myAvatar').textContent=(user.displayName||'M').charAt(0).toUpperCase();$('connectionState').textContent='Giriş yapıldı';
+ const room='ozan-sude';
+ try{
+  profileRef=db.ref('profiles/'+user.uid);
+  const snap=await profileRef.once('value');
+  if(!snap.exists()) await profileRef.set({username:user.displayName||'Kullanıcı',createdAt:firebase.database.ServerValue.TIMESTAMP});
+  statusRef=db.ref('presence/'+user.uid);
+  await statusRef.set({online:true,lastSeen:firebase.database.ServerValue.TIMESTAMP});
+  statusRef.onDisconnect().set({online:false,lastSeen:firebase.database.ServerValue.TIMESTAMP});
+  msgRef=db.ref('rooms/'+room+'/messages');
+  msgRef.limitToLast(100).on('child_added',s=>{
+   const m=s.val()||{}, el=document.createElement('div');el.className='msg'+(m.uid===user.uid?' mine':'');
+   const meta=document.createElement('div');meta.className='meta';meta.textContent=(m.username||'Kullanıcı')+' • '+(m.createdAt?new Date(m.createdAt).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'}):'şimdi');
+   const body=document.createElement('div');body.textContent=m.text||'';el.append(meta,body);$('chatMessages').append(el);$('chatMessages').scrollTop=$('chatMessages').scrollHeight;
+  },err=>note('chatMessage','Sohbet erişimi henüz açılmadı. Firebase güvenlik kurallarını ayarlamamız gerekiyor.','error'));
+ }catch(e){note('chatMessage','Hesap açıldı; veritabanı kuralları henüz yapılandırılmadı. Bir sonraki adımda güvenli erişimi ayarlayacağız.','error')}
+});
+$('sendBtn').onclick=sendMessage;
+$('messageInput').addEventListener('keydown',e=>{if(e.key==='Enter')sendMessage()});
+async function sendMessage(){
+ const user=auth.currentUser,text=$('messageInput').value.trim();if(!user||!text)return;
+ try{const p=await db.ref('profiles/'+user.uid).once('value');const username=p.val()?.username||user.displayName||'Kullanıcı';
+ await db.ref('rooms/ozan-sude/messages').push({uid:user.uid,username,text,createdAt:firebase.database.ServerValue.TIMESTAMP});$('messageInput').value='';}
+ catch(e){note('chatMessage','Mesaj gönderilemedi. Güvenlik kurallarını henüz tamamlamadık.','error')}
+}
+$('buzzBtn').onclick=async()=>{
+ const user=auth.currentUser;if(!user)return;
+ try{await db.ref('rooms/ozan-sude/buzz').set({from:user.uid,at:firebase.database.ServerValue.TIMESTAMP});note('chatMessage','🔔 Buzz gönderildi!','success');}
+ catch(e){note('chatMessage','Buzz için veritabanı erişimini bir sonraki adımda açacağız.','error')}
+};
+$('logoutBtn').onclick=async()=>{try{if(statusRef)await statusRef.set({online:false,lastSeen:firebase.database.ServerValue.TIMESTAMP});await auth.signOut()}catch(e){await auth.signOut()}};
+</script>
+</body>
+</html>
